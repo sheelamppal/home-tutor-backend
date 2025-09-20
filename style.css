@@ -1,0 +1,145 @@
+/* Custom navbar color */
+.custom-navbar {
+  background-color: #a8d0f0 !important; /* light blue */
+}
+
+/* Logo text in white */
+.navbar-brand span {
+  color: white;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+/* Navbar links in white */
+.navbar-nav .nav-link {
+  color: white !important;
+  font-weight: 500;
+}
+
+/* Hover effect (thoda dark blue) */
+.navbar-nav .nav-link:hover {
+  color: #0056b3 !important;
+}
+.step-box {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 20px;
+  background: #f9f9f9;
+  margin: 5px;
+  min-width: 120px;
+}
+.step-box p {
+  margin: 0;
+  font-size: 14px;
+}
+.arrow {
+  font-size: 20px;
+  margin: 0 10px;
+  color: #666;
+}
+
+/*client style*/
+.review-section {
+  background: #f9f9f9;
+  padding: 50px 20px;
+}
+.review-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+.review-text {
+  font-style: italic;
+  color: #444;
+}
+.review-author {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+.section-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 40px;
+  text-align: center;
+  color: #333;
+  position: relative;
+}
+.section-title::after {
+  content: "";
+  width: 80px;
+  height: 3px;
+  background: #f39c12;
+  display: block;
+  margin: 10px auto 0;
+}
+
+/**/
+/* Footer styles */
+footer {
+  background: #0e4e6a;
+  color: #fff;
+  padding: 40px 0 15px;
+}
+
+footer a {
+  color: #ffea00;
+  text-decoration: none;
+  font-weight: 500;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+
+footer .social-icons {
+  margin-top: 15px;
+}
+
+/* Social media icons */
+footer .social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+  color: #fff;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+/* Brand colors */
+footer .social-icons a.fb {
+  background: #3b5998;
+} /* Facebook */
+footer .social-icons a.tw {
+  background: #000000;
+} /* Twitter (X) */
+footer .social-icons a.li {
+  background: #0077b5;
+} /* LinkedIn */
+footer .social-icons a.ig {
+  background: #e1306c;
+} /* Instagram */
+footer .social-icons a.yt {
+  background: #ff0000;
+} /* YouTube */
+
+/* Hover effect */
+footer .social-icons a:hover {
+  opacity: 0.85;
+  transform: scale(1.1);
+}
+
+/* Footer bottom */
+.footer-bottom {
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 10px;
+  font-size: 14px;
+  text-align: center;
+}

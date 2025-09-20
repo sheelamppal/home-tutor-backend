@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms & Conditions - Vidyabhyas Academy</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f8f9fa;
+        margin: 0;
+        padding: 0;
+        color: #333;
+      }
+
+      header {
+        background: #003366;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 28px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+
+      .toggle-box {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .toggle-box label {
+        margin: 0 15px;
+        font-weight: bold;
+        color: #003366;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        padding: 25px;
+        display: none; /* hide by default */
+      }
+
+      .card.active {
+        display: block;
+      }
+
+      .card h2 {
+        color: #003366;
+        font-size: 24px;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #003366;
+        padding-bottom: 8px;
+      }
+
+      .card ol {
+        margin-left: 20px;
+        padding-left: 10px;
+      }
+
+      .card ol li {
+        margin: 12px 0;
+        line-height: 1.6;
+      }
+
+      footer {
+        background: #003366;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Terms & Conditions</h1>
+      <p>Vidyabhyas Academy</p>
+    </header>
+
+    <div class="container">
+      <!-- Toggle Buttons -->
+      <div class="toggle-box">
+        <label>
+          <input type="radio" name="userType" value="tutor" checked />
+          Tutor
+        </label>
+        <label>
+          <input type="radio" name="userType" value="student" />
+          Student / Parent
+        </label>
+      </div>
+
+      <!-- Tutor Terms -->
+      <div class="card active" id="tutorCard">
+        <h2>Terms & Conditions for Tutors</h2>
+        <ol>
+          <li>
+            VidyabhyasAcademy.com offers a risk-free money-back guarantee on our
+            service.
+          </li>
+          <li>
+            If you cannot find any tuition needs that suit you during your Plan
+            period, you can get a full refund.
+          </li>
+          <li>
+            Our aim is to give you atleast one confirmed tuition for ₹299.
+          </li>
+          <li>
+            Many tutors get more than 1 confirmed tuition by prompt demos and
+            showcasing their teaching skills during demo classes.
+          </li>
+          <li>
+            If you got a confirmed tuition, then you are not eligible for a
+            refund.
+          </li>
+          <li>
+            You should regularly check our website/SMS, and emails and open
+            tuition leads that suit your profile.
+          </li>
+          <li>
+            You must not call parents directly, negotiate fees with them, or
+            collect payments directly every month.
+          </li>
+          <li>
+            We invest significant marketing efforts and money to bring you more
+            tuition leads.
+          </li>
+          <li>Our return policy is simple and transparent.</li>
+        </ol>
+        <h3>Free Terms for Tutors</h3>
+        <ol>
+          <li>
+            You can join for free and be listed on our site. However, you cannot
+            get student/parent contact details until you upgrade to premium
+            membership.
+          </li>
+          <li>
+            Premium members can contact free members or other members using
+            their contact credits.
+          </li>
+          <li>
+            As a free member, you can receive calls from premium members who are
+            interested in your profile.
+          </li>
+          <li>Profiles with more details attract more attention from users.</li>
+        </ol>
+      </div>
+
+      <!-- Student/Parent Terms -->
+      <div class="card" id="studentCard">
+        <h2>Terms & Conditions for Students & Parents</h2>
+        <ol>
+          <li>
+            VidyabhyasAcademy.com offers a risk-free money-back guarantee on our
+            service.
+          </li>
+          <li>
+            If you cannot find any tutor who suits your learning needs, you will
+            receive a full refund.
+          </li>
+          <li>
+            If you confirm a tutor after a demo class, you are not eligible for
+            a refund.
+          </li>
+          <li>
+            If a confirmed tutor discontinues within 6 months, we will provide
+            another tutor at no extra cost.
+          </li>
+          <li>Our refund policy is simple and transparent.</li>
+        </ol>
+
+        <h3>Free Terms for Students & Parents</h3>
+        <ol>
+          <li>
+            You can join for free and be listed on our site. However, you cannot
+            get tutor contact details until you upgrade to premium membership.
+          </li>
+          <li>
+            Premium members can contact free members or other members using
+            their contact credits.
+          </li>
+          <li>
+            As a free member, you can receive calls from premium members who are
+            interested in your profile.
+          </li>
+          <li>Profiles with more details attract more attention from users.</li>
+        </ol>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Vidyabhyas Academy. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      const radios = document.querySelectorAll('input[name="userType"]');
+      const tutorCard = document.getElementById("tutorCard");
+      const studentCard = document.getElementById("studentCard");
+
+      radios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.value === "tutor") {
+            tutorCard.classList.add("active");
+            studentCard.classList.remove("active");
+          } else {
+            studentCard.classList.add("active");
+            tutorCard.classList.remove("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vidyabhyas Academy</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="../style.css" rel="stylesheet" />
+    <style>
+      :root {
+        --brand: #1f7ae0;
+        --brand-2: #0e5db3;
+        --bg: #f6f8fb;
+      }
+      body {
+        background: var(--bg);
+      }
+      .topbar {
+        background: linear-gradient(90deg, var(--brand), var(--brand-2));
+        color: #fff;
+      }
+      .navbar-brand {
+        font-weight: 800;
+        letter-spacing: 0.4px;
+      }
+      .search-hero {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(28, 90, 155, 0.08);
+        padding: 18px;
+      }
+      .filter-card,
+      .result-card {
+        background: #fff;
+        border: 1px solid #eef2f6;
+        border-radius: 16px;
+        box-shadow: 0 8px 26px rgba(16, 24, 40, 0.06);
+      }
+      .filter-card .form-label {
+        font-weight: 600;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0.25rem 0.55rem;
+        border-radius: 999px;
+        background: #eef6ff;
+        color: #0b5ed7;
+        font-size: 0.8rem;
+      }
+      .result-card:hover {
+        transform: translateY(-2px);
+        transition: 0.2s;
+      }
+      .badge-board {
+        background: #f1f4f9;
+        color: #263043;
+      }
+      .btn-brand {
+        background: var(--brand);
+        border-color: var(--brand);
+      }
+      .btn-brand:hover {
+        background: var(--brand-2);
+        border-color: var(--brand-2);
+      }
+      .sticky-filters {
+        position: sticky;
+        top: 90px;
+      }
+      .empty {
+        border: 2px dashed #d2dae3;
+        border-radius: 16px;
+        padding: 24px;
+        background: #fff;
+        text-align: center;
+        color: #6b7785;
+      }
+    </style>
+  </head>
+  <body>
+    <!--nav bar-->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img
+            src="../image/logo.png"
+            alt=""
+            style="height: 120px; margin-right: 8px"
+          />
+          <span class="fw-bold">Vidyabhyas Academy</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" href="Index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="howitwork.html">How It Works</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="demo_registeration.html"
+                >I Need A Tutor</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="demo_registeration.html" id="navTutor"
+                >Join As Tutor</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pricing.html">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="online_Tution.html">Online Tuitions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="signup.html">Sign Up</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Search row -->
+    <section class="py-4">
+      <div class="container-lg">
+        <div class="search-hero">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-3">
+              <h5 class="mb-0">
+                <i class="bi bi-search"></i> Find Students / Tuitions
+              </h5>
+            </div>
+            <div class="col-12 col-md-6">
+              <input
+                id="q"
+                type="text"
+                class="form-control form-control-lg"
+                placeholder="Enter course or subject keywords (e.g., 'Class 10 Math', 'CBSE Science')"
+              />
+            </div>
+            <div class="col-6 col-md-2">
+              <select id="sort" class="form-select">
+                <option value="recent">Sort: Most Recent</option>
+                <option value="priceHigh">Price: High → Low</option>
+                <option value="priceLow">Price: Low → High</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-1 d-grid">
+              <button id="searchBtn" class="btn btn-brand btn-lg">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main -->
+    <section class="pb-5">
+      <div class="container-lg">
+        <div class="row g-4">
+          <!-- Filters -->
+          <aside class="col-lg-3">
+            <div class="filter-card p-3 sticky-filters">
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <h5 class="mb-0"><i class="bi bi-funnel"></i> Refine Search</h5>
+                <button
+                  id="resetFilters"
+                  class="btn btn-sm btn-outline-secondary"
+                >
+                  Reset
+                </button>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Locality / Pincode</label>
+                <input
+                  id="locality"
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g., Andheri, 560001"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Course / Class</label>
+                <input
+                  id="course"
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g., Class 10, BSc, JEE"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Subject</label>
+                <input
+                  id="subject"
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g., Math, English"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Hourly Price</label>
+                <div class="d-grid gap-2">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input price-range"
+                      type="radio"
+                      name="price"
+                      id="p1"
+                      value="0-200"
+                    />
+                    <label class="form-check-label" for="p1">Up to ₹200</label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input price-range"
+                      type="radio"
+                      name="price"
+                      id="p2"
+                      value="201-500"
+                    />
+                    <label class="form-check-label" for="p2">₹201 – ₹500</label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input price-range"
+                      type="radio"
+                      name="price"
+                      id="p3"
+                      value="501-1000"
+                    />
+                    <label class="form-check-label" for="p3"
+                      >₹501 – ₹1000</label
+                    >
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input price-range"
+                      type="radio"
+                      name="price"
+                      id="p4"
+                      value="1001-100000"
+                    />
+                    <label class="form-check-label" for="p4">Above ₹1000</label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="price"
+                      id="p0"
+                      value=""
+                      checked
+                    />
+                    <label class="form-check-label" for="p0">Any</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Preferred Time</label>
+                <select id="timePref" class="form-select">
+                  <option value="">Any</option>
+                  <option>Morning</option>
+                  <option>Afternoon</option>
+                  <option>Evening</option>
+                  <option>AnyTime</option>
+                </select>
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label">Gender Preference</label>
+                <select id="genderPref" class="form-select">
+                  <option value="">Any</option>
+                  <option>Female</option>
+                  <option>Male</option>
+                </select>
+              </div>
+
+              <div class="d-grid mt-3">
+                <button id="applyFilters" class="btn btn-brand">
+                  <i class="bi bi-sliders"></i> Apply Filters
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Results -->
+          <main class="col-lg-9">
+            <div
+              class="d-flex align-items-center justify-content-between flex-wrap mb-3"
+            >
+              <h5 class="mb-2 mb-lg-0">
+                Home Tuitions / Part time tutoring jobs in
+                <span class="text-primary">Online</span>
+              </h5>
+              <div id="activeChips" class="d-flex flex-wrap gap-2"></div>
+            </div>
+
+            <div id="results" class="row g-3"></div>
+            <div id="emptyState" class="empty mt-3 d-none">
+              <i class="bi bi-search fs-3 d-block mb-2"></i>
+              No results found. Try clearing filters or using broader keywords.
+            </div>
+
+            <!-- Pagination (client-side) -->
+            <nav class="mt-4">
+              <ul id="pager" class="pagination"></ul>
+            </nav>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // --- Mock data (replace with API later) ---
+      const jobs = [
+        {
+          id: 795341,
+          title: "Wanted Home Tutor For 12th CBSE",
+          posted: "2025-08-22",
+          mode: "Online",
+          preferred: { gender: "Female", time: "AnyTime" },
+          board: "CBSE",
+          class: "12",
+          subjects: ["Science", "Hindi", "English"],
+          locality: "Online",
+          pincode: "",
+          price: 600,
+          description: "Wanted home tutor for 12th CBSE.",
+        },
+        {
+          id: 795337,
+          title: "Wanted Online Tutor For 7th/8th CBSE",
+          posted: "2025-08-22",
+          mode: "Online",
+          preferred: { gender: "Any", time: "Evening" },
+          board: "CBSE",
+          class: "7/8",
+          subjects: ["All Subjects"],
+          locality: "Online",
+          pincode: "",
+          price: 350,
+          description: "Please WhatsApp me if I do not pick your call.",
+        },
+        {
+          id: 795215,
+          title: "Home Tutor Wanted For Class 10",
+          posted: "2025-08-21",
+          mode: "Online",
+          preferred: { gender: "Any", time: "AnyTime" },
+          board: "CBSE",
+          class: "10",
+          subjects: ["Math", "Science"],
+          locality: "Online",
+          pincode: "",
+          price: 500,
+          description: "Class 10 Math & Science.",
+        },
+        {
+          id: 795152,
+          title: "Wanted Home Tutor For 6th CBSE",
+          posted: "2025-08-21",
+          mode: "Online",
+          preferred: { gender: "Female", time: "Evening" },
+          board: "CBSE",
+          class: "6",
+          subjects: ["All Subjects"],
+          locality: "Online",
+          pincode: "",
+          price: 250,
+          description: "WhatsApp if I do not pick call.",
+        },
+        {
+          id: 795104,
+          title: "Wanted Home Tutor For 4th CBSE",
+          posted: "2025-08-21",
+          mode: "Online",
+          preferred: { gender: "Any", time: "Evening" },
+          board: "CBSE",
+          class: "4",
+          subjects: ["Olympiad Maths"],
+          locality: "Online",
+          pincode: "",
+          price: 700,
+          description: "Olympiad focus.",
+        },
+        {
+          id: 795063,
+          title: "Wanted Home Tutor For Better Learning",
+          posted: "2025-08-20",
+          mode: "Online",
+          preferred: { gender: "Female", time: "Evening" },
+          board: "-",
+          class: "-",
+          subjects: ["English", "Mathematics"],
+          locality: "Online",
+          pincode: "",
+          price: 450,
+          description: "Better learning program.",
+        },
+        // add a few local city examples
+        {
+          id: 795511,
+          title: "Class 9 ICSE – Physics & Chemistry",
+          posted: "2025-08-22",
+          mode: "Online",
+          preferred: { gender: "Any", time: "Morning" },
+          board: "ICSE",
+          class: "9",
+          subjects: ["Physics", "Chemistry"],
+          locality: "Andheri East, Mumbai",
+          pincode: "400059",
+          price: 800,
+          description: "Weekly tests + notes.",
+        },
+        {
+          id: 795512,
+          title: "JEE Foundation – Class 10",
+          posted: "2025-08-20",
+          mode: "Online",
+          preferred: { gender: "Male", time: "Afternoon" },
+          board: "CBSE",
+          class: "10",
+          subjects: ["Math", "Physics"],
+          locality: "HSR Layout, Bengaluru",
+          pincode: "560102",
+          price: 1200,
+          description: "JEE foundation batch.",
+        },
+      ];
+
+      // --- State ---
+      const state = {
+        q: "",
+        locality: "",
+        course: "",
+        subject: "",
+        priceRange: "",
+        timePref: "",
+        genderPref: "",
+        sort: "recent",
+        page: 1,
+        pageSize: 6,
+      };
+
+      // --- Helpers ---
+      const el = (sel) => document.querySelector(sel);
+      const money = (n) => "₹" + n.toLocaleString("en-IN");
+      const dateFmt = (iso) =>
+        new Date(iso).toLocaleDateString(undefined, {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+
+      function applyStateFromUI() {
+        state.q = el("#q").value.trim();
+        state.locality = el("#locality").value.trim();
+        state.course = el("#course").value.trim();
+        state.subject = el("#subject").value.trim();
+        state.timePref = el("#timePref").value;
+        state.genderPref = el("#genderPref").value;
+        state.sort = el("#sort").value;
+        state.priceRange =
+          [...document.querySelectorAll("input.price-range:checked")].map(
+            (r) => r.value
+          )[0] || "";
+        state.page = 1;
+      }
+
+      function chip(label, removeFn) {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.innerHTML = `<i class="bi bi-x"></i> ${label}`;
+        span.style.cursor = "pointer";
+        span.addEventListener("click", removeFn);
+        return span;
+      }
+
+      function buildActiveChips() {
+        const wrap = el("#activeChips");
+        wrap.innerHTML = "";
+        if (state.q)
+          wrap.appendChild(
+            chip(`“${state.q}”`, () => {
+              el("#q").value = "";
+              state.q = "";
+              render();
+            })
+          );
+        if (state.locality)
+          wrap.appendChild(
+            chip(state.locality, () => {
+              el("#locality").value = "";
+              state.locality = "";
+              render();
+            })
+          );
+        if (state.course)
+          wrap.appendChild(
+            chip(state.course, () => {
+              el("#course").value = "";
+              state.course = "";
+              render();
+            })
+          );
+        if (state.subject)
+          wrap.appendChild(
+            chip(state.subject, () => {
+              el("#subject").value = "";
+              state.subject = "";
+              render();
+            })
+          );
+        if (state.timePref)
+          wrap.appendChild(
+            chip(state.timePref, () => {
+              el("#timePref").value = "";
+              state.timePref = "";
+              render();
+            })
+          );
+        if (state.genderPref)
+          wrap.appendChild(
+            chip(state.genderPref, () => {
+              el("#genderPref").value = "";
+              state.genderPref = "";
+              render();
+            })
+          );
+        if (state.priceRange)
+          wrap.appendChild(
+            chip(`₹${state.priceRange.replace("-", "–")}`, () => {
+              document.getElementById("p0").checked = true;
+              state.priceRange = "";
+              render();
+            })
+          );
+      }
+
+      function filterJobs() {
+        let list = [...jobs];
+
+        // text search across title/subjects/board/class/description
+        const inText = (s) => s.toLowerCase().includes(state.q.toLowerCase());
+        if (state.q) {
+          list = list.filter(
+            (j) =>
+              inText(j.title) ||
+              j.subjects.some((s) => inText(s)) ||
+              inText(j.board) ||
+              inText(j.class) ||
+              inText(j.description)
+          );
+        }
+
+        if (state.locality) {
+          const t = state.locality.toLowerCase();
+          list = list.filter((j) =>
+            (j.locality + j.pincode).toLowerCase().includes(t)
+          );
+        }
+        if (state.course) {
+          const t = state.course.toLowerCase();
+          list = list.filter((j) =>
+            (j.class + " " + j.board).toLowerCase().includes(t)
+          );
+        }
+        if (state.subject) {
+          const t = state.subject.toLowerCase();
+          list = list.filter((j) =>
+            j.subjects.some((s) => s.toLowerCase().includes(t))
+          );
+        }
+        if (state.timePref) {
+          list = list.filter(
+            (j) =>
+              j.preferred.time === state.timePref ||
+              (state.timePref === "AnyTime" && j.preferred.time === "AnyTime")
+          );
+        }
+        if (state.genderPref) {
+          list = list.filter((j) => j.preferred.gender === state.genderPref);
+        }
+        if (state.priceRange) {
+          const [lo, hi] = state.priceRange.split("-").map(Number);
+          list = list.filter((j) => j.price >= lo && j.price <= hi);
+        }
+
+        // sort
+        if (state.sort === "recent") {
+          list.sort((a, b) => new Date(b.posted) - new Date(a.posted));
+        } else if (state.sort === "priceHigh") {
+          list.sort((a, b) => b.price - a.price);
+        } else if (state.sort === "priceLow") {
+          list.sort((a, b) => a.price - b.price);
+        }
+
+        return list;
+      }
+
+      function paginate(list) {
+        const start = (state.page - 1) * state.pageSize;
+        const end = start + state.pageSize;
+        return [
+          list.slice(start, end),
+          Math.ceil(list.length / state.pageSize),
+        ];
+      }
+
+      function renderCards(items) {
+        const grid = el("#results");
+        grid.innerHTML = "";
+        items.forEach((j) => {
+          const col = document.createElement("div");
+          col.className = "col-12 col-md-6";
+          col.innerHTML = `
+          <div class="result-card p-3 h-100 d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="small text-secondary"><i class="bi bi-calendar2"></i> Posted: ${dateFmt(
+                j.posted
+              )}</div>
+              <span class="badge rounded-pill badge-board">${
+                j.board !== "-" ? j.board : "General"
+              }</span>
+            </div>
+
+            <h6 class="mt-2 mb-1 text-truncate" title="${j.title}">${
+            j.title
+          }</h6>
+
+            <div class="d-flex gap-2 flex-wrap small text-secondary">
+              <span><i class="bi bi-globe2"></i> ${j.mode}</span>
+              <span><i class="bi bi-people"></i> Pref: ${
+                j.preferred.gender
+              }</span>
+              <span><i class="bi bi-clock-history"></i> ${
+                j.preferred.time
+              }</span>
+              <span><i class="bi bi-cash-coin"></i> ${money(j.price)}/hr</span>
+            </div>
+
+            <div class="mt-2 small">
+              <div><strong>Class:</strong> ${j.class}</div>
+              <div><strong>Subjects:</strong> ${j.subjects.join(", ")}</div>
+              <div class="text-truncate"><strong>Locality:</strong> ${
+                j.locality || "Online"
+              } ${j.pincode ? "(" + j.pincode + ")" : ""}</div>
+              <div class="text-secondary mt-1">${j.description}</div>
+            </div>
+
+            <div class="mt-auto d-flex gap-2 pt-2">
+              <a class="btn btn-outline-secondary w-50" href="#" onclick="alert('View details for TutionID ${
+                j.id
+              }')">
+                View Details
+              </a>
+              <a class="btn btn-brand text-white w-50" href="#" onclick="alert('Applied to TutionID ${
+                j.id
+              }')">
+                Apply
+              </a>
+            </div>
+          </div>
+        `;
+          grid.appendChild(col);
+        });
+      }
+
+      function renderPager(totalPages) {
+        const ul = el("#pager");
+        ul.innerHTML = "";
+        if (totalPages <= 1) {
+          return;
+        }
+        const add = (label, page, disabled = false, active = false) => {
+          const li = document.createElement("li");
+          li.className = `page-item ${disabled ? "disabled" : ""} ${
+            active ? "active" : ""
+          }`;
+          li.innerHTML = `<a class="page-link" href="#">${label}</a>`;
+          li.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (disabled) return;
+            state.page = page;
+            render();
+          });
+          ul.appendChild(li);
+        };
+        add("«", Math.max(1, state.page - 1), state.page === 1);
+        for (let p = 1; p <= totalPages; p++) {
+          add(p, p, false, p === state.page);
+        }
+        add(
+          "»",
+          Math.min(totalPages, state.page + 1),
+          state.page === totalPages
+        );
+      }
+
+      function render() {
+        buildActiveChips();
+        const list = filterJobs();
+        const [pageItems, pages] = paginate(list);
+        el("#emptyState").classList.toggle("d-none", list.length > 0);
+        renderCards(pageItems);
+        renderPager(pages);
+      }
+
+      // --- Events ---
+      el("#searchBtn").addEventListener("click", () => {
+        applyStateFromUI();
+        render();
+      });
+      el("#applyFilters").addEventListener("click", () => {
+        applyStateFromUI();
+        render();
+      });
+      ["#q", "#locality", "#course", "#subject"].forEach((s) => {
+        el(s).addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            applyStateFromUI();
+            render();
+          }
+        });
+      });
+      el("#sort").addEventListener("change", () => {
+        applyStateFromUI();
+        render();
+      });
+
+      el("#resetFilters").addEventListener("click", () => {
+        document.querySelectorAll("input,select").forEach((i) => {
+          if (i.type === "radio" && i.id === "p0") {
+            i.checked = true;
+          } else if (i.matches("input")) {
+            i.value = "";
+          } else if (i.matches("select")) {
+            i.value = "";
+          }
+        });
+        applyStateFromUI();
+        render();
+      });
+
+      // initial render
+      render();
+    </script>
+  </body>
+</html>

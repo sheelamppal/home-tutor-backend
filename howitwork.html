@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How It Works - Vidyabhyas Academy</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="../style.css" rel="stylesheet" />
+    <style>
+      .step-box {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 15px;
+        padding: 25px 20px;
+        text-align: center;
+        position: relative;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        min-height: 180px;
+      }
+      .step-box:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      .step-icon {
+        font-size: 2.5rem;
+        color: #0d6efd;
+        margin-bottom: 10px;
+      }
+      .step-box h5 {
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #0d6efd;
+      }
+      .step-box p {
+        font-size: 0.95rem;
+        color: #444;
+      }
+      .arrow {
+        font-size: 2rem;
+        color: #0d6efd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tab-content {
+        margin-top: 30px;
+      }
+      .explanation {
+        margin-top: 30px;
+        text-align: center;
+      }
+      .explanation button {
+        margin-top: 15px;
+        border-radius: 25px;
+        padding: 10px 25px;
+      }
+    </style>
+  </head>
+  <!--navbar-->
+  <nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img
+          src="../image/logo.png"
+          alt=""
+          style="height: 120px; margin-right: 8px"
+        />
+        <span class="fw-bold">Vidyabhyas Academy</span>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" href="Index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="howitwork.html">How It Works</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="demo_registeration.html"
+              >I Need A Tutor</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="demo_registeration.html" id="navTutor"
+              >Join As Tutor</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pricing.html">Pricing</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="online_Tution.html">Online Tuitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="login.html">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="signup.html">Sign Up</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <body class="bg-light">
+    <div class="container py-5">
+      <h2 class="text-center mb-4">How It Works</h2>
+
+      <!-- Tabs -->
+      <ul
+        class="nav nav-tabs justify-content-center"
+        id="howTabs"
+        role="tablist"
+      >
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="students-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#students"
+            type="button"
+            role="tab"
+          >
+            For Students
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="tutors-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#tutors"
+            type="button"
+            role="tab"
+          >
+            For Tutors
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content" id="howTabsContent">
+        <!-- Students Section -->
+        <div class="tab-pane fade show active" id="students" role="tabpanel">
+          <div class="row justify-content-center align-items-center g-3">
+            <div class="col-md-3">
+              <div class="step-box">
+                <div class="step-icon">
+                  <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <h5>Step 1</h5>
+                <p>Register free by sharing your learning needs.</p>
+              </div>
+            </div>
+            <div class="col-md-1 arrow">→</div>
+            <div class="col-md-3">
+              <div class="step-box">
+                <div class="step-icon"><i class="bi bi-people-fill"></i></div>
+                <h5>Step 2</h5>
+                <p>Get connected with the right tutors for a free demo.</p>
+              </div>
+            </div>
+            <div class="col-md-1 arrow">→</div>
+            <div class="col-md-3">
+              <div class="step-box">
+                <div class="step-icon"><i class="bi bi-book-fill"></i></div>
+                <h5>Step 3</h5>
+                <p>Confirm your tutor and start learning.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explanation & Button -->
+          <div class="explanation">
+            <p>
+              Our platform makes it simple and fast for students to find the
+              best tutors that match their needs. You can explore tutors, attend
+              a free demo class, and confidently begin your learning journey.
+            </p>
+
+            <form action="demo_registeration.html" method="get">
+              <button type="submit" class="btn btn-primary">
+                Book Free Demo
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tutors Section -->
+        <div class="tab-pane fade" id="tutors" role="tabpanel">
+          <div class="row justify-content-center align-items-center g-3">
+            <div class="col-md-3">
+              <div class="step-box">
+                <div class="step-icon">
+                  <i class="bi bi-person-badge-fill"></i>
+                </div>
+                <h5>Step 1</h5>
+                <p>Create your profile and add your expertise.</p>
+              </div>
+            </div>
+            <div class="col-md-1 arrow">→</div>
+            <div class="col-md-3">
+              <div class="step-box">
+                <div class="step-icon">
+                  <i class="bi bi-chat-dots-fill"></i>
+                </div>
+                <h5>Step 2</h5>
+                <p>Get student requests that match your skills.</p>
+              </div>
+            </div>
+            <div class="col-md-1 arrow">→</div>
+            <div class="col-md-3">
+              <div class="step-box">
+                <div class="step-icon"><i class="bi bi-cash-stack"></i></div>
+                <h5>Step 3</h5>
+                <p>Start teaching and earn from your passion.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explanation & Button -->
+          <div class="explanation">
+            <p>
+              Vidyabhyas Academy helps tutors connect with the right students.
+              Share your expertise, receive student requests, and begin teaching
+              while growing your career in education.
+            </p>
+
+            <form action="demo_registeration.html" method="get">
+              <input type="hidden" name="type" value="tutor" />
+              <button type="submit" class="btn btn-primary">
+                Join as Tutor
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

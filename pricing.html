@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing - Vidyabhyas Academy</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="../style.css" rel="stylesheet" />
+    <style>
+    /* Equal height cards */
+.pricing-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pricing-card h4 {
+  font-weight: 600;
+}
+.pricing-card h3 {
+  margin: 15px 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+.terms-note {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 20px;
+  text-align: center;
+}
+.terms-note a {
+  text-decoration: underline;
+  color: #0d6efd;
+}
+
+</style>
+  </head>
+  <body>
+        <!--nav bar-->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img
+            src="../image/logo.png"
+            alt=""
+            style="height: 120px; margin-right: 8px"
+          />
+          <span class="fw-bold">Vidyabhyas Academy</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" href="Index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="howitwork.html">How It Works</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="demo_registeration.html"
+                >I Need A Tutor</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="demo_registeration.html" id="navTutor"
+                >Join As Tutor</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pricing.html">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="online_Tution.html">Online Tuitions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="signup.html">Sign Up</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+    <!-- Pricing Section -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center mb-4">Our Pricing Plans</h2>
+
+        <!-- Toggle Buttons for Tutor / Student -->
+        <div class="text-center mb-4">
+          <button class="btn btn-outline-primary me-2" id="showTutor">
+            For Tutors
+          </button>
+          <button class="btn btn-outline-success" id="showStudent">
+            For Students
+          </button>
+        </div>
+
+        <!-- Tutor Plans -->
+        <div id="tutorPlans" class="row justify-content-center">
+          <div class="col-md-4">
+            <div class="card shadow p-4 text-center pricing-card w-100">
+            
+              <h4>Free Plan</h4>
+              <p>Limited access to tuition leads.</p>
+              <h3>₹0</h3>
+              <button class="btn btn-outline-primary">Get Started</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+             <div class="card shadow p-4 text-center pricing-card w-100">
+              <h4>Premium Plan</h4>
+              <p>
+                10 Tuition Leads<br />6 Months Validity<br />Money Back
+                Guarantee
+              </p>
+              <h3>₹299</h3>
+              <button class="btn btn-primary">Upgrade Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Plans -->
+        <div id="studentPlans" class="row justify-content-center d-none">
+          <div class="col-md-4">
+             <div class="card shadow p-4 text-center pricing-card w-100">
+              <h4>Free Plan</h4>
+              <p>Post tuition requirements<br />Get tutor responses</p>
+              <h3>₹0</h3>
+              <button class="btn btn-outline-success">Get Started</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            
+                 <div class="card shadow p-4 text-center pricing-card w-100">   
+              <h4>Premium Plan</h4>
+              <p>
+                Priority tutor matching<br />Verified tutors<br />Premium
+                Support
+              </p>
+              <h3>₹299</h3>
+              <button class="btn btn-success">Upgrade Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms & Conditions / Money Back Guarantee Section -->
+        <div class="mt-5 text-center">
+          <h5 class="fw-bold">Risk-Free Money Back Guarantee</h5>
+          <p class="text-muted">
+            If you are not satisfied with our services, you are entitled to a
+            full refund as per our
+            <a href="terms.html" class="text-decoration-none fw-bold"
+              >Terms & Conditions</a
+            >.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Toggle Tutor / Student Plans
+      document
+        .getElementById("showTutor")
+        .addEventListener("click", function () {
+          document.getElementById("tutorPlans").classList.remove("d-none");
+          document.getElementById("studentPlans").classList.add("d-none");
+        });
+
+      document
+        .getElementById("showStudent")
+        .addEventListener("click", function () {
+          document.getElementById("studentPlans").classList.remove("d-none");
+          document.getElementById("tutorPlans").classList.add("d-none");
+        });
+    </script>
+  </body>
+</html>

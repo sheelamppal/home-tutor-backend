@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vidyabhyas Academy</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+      crossorigin="anonymous"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link href="../style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!--nav bar-->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img
+            src="../image/logo.png"
+            alt=""
+            style="height: 120px; margin-right: 8px"
+          />
+          <span class="fw-bold">Vidyabhyas Academy</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" href="Index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="howitwork.html">How It Works</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="demo_registeration.html"
+                >I Need A Tutor</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="demo_registeration.html" id="navTutor"
+                >Join As Tutor</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pricing.html">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="online_Tution.html">Online Tuitions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="signup.html">Sign Up</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#footer">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!--search section-->
+
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h3 class="text-center mb-4">Search Tuitions/Tutors Near You</h3>
+
+        <div class="card shadow p-4">
+          <form id="searchForm" class="row g-3">
+            <!-- City Dropdown -->
+            <div class="col-md-3">
+              <select class="form-select" id="city">
+                <option selected disabled>Select City</option>
+                <option value="Bhopal">Bhopal</option>
+                <option value="Indore">Indore</option>
+                <option value="Ujjain">Ujjain</option>
+              </select>
+            </div>
+
+            <!-- Tuition/Tutor Dropdown -->
+            <div class="col-md-3">
+              <select class="form-select" id="type">
+                <option value="tuitions">Tuitions</option>
+                <option value="tutors">Tutors</option>
+              </select>
+            </div>
+
+            <!-- Subject Search -->
+            <div class="col-md-4">
+              <input
+                type="text"
+                class="form-control"
+                id="keyword"
+                placeholder="Enter Course or Subject Keywords"
+              />
+            </div>
+
+            <!-- Search Button -->
+            <div class="col-md-2">
+              <button type="submit" class="btn btn-warning w-100">
+                Search
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Result Display -->
+        <div id="result" class="mt-4 text-center"></div>
+      </div>
+    </section>
+
+    <!-- Looking for Tutors/Jobs Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row text-center">
+          <!-- Home Tutors -->
+          <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-4">
+              <h4 class="mb-4">Looking for Home Tutors?</h4>
+
+              <div
+                class="d-flex justify-content-center align-items-center mb-4 flex-wrap"
+              >
+                <div class="step-box">
+                  <p>Tell us Your <b>NEEDS</b></p>
+                  <span class="badge bg-primary">1</span>
+                </div>
+                <span class="arrow">➔</span>
+                <div class="step-box">
+                  <p>Get A Free <b>DEMO</b></p>
+                  <span class="badge bg-primary">2</span>
+                </div>
+                <span class="arrow">➔</span>
+                <div class="step-box">
+                  <p>Confirm if You <b>LIKE</b></p>
+                  <span class="badge bg-primary">3</span>
+                </div>
+              </div>
+
+              <a href="demo_registeration.html" class="btn btn-warning"
+                >I NEED A HOME/ONLINE TUTOR</a
+              >
+            </div>
+          </div>
+
+          <!-- Tuition Jobs -->
+          <div class="col-md-6 mb-4">
+            <div
+              class="card shadow-sm p-4"
+              id="tutorBox"
+              style="cursor: pointer"
+            >
+              <h4 class="mb-4">Looking for Tuition Jobs?</h4>
+
+              <div
+                class="d-flex justify-content-center align-items-center mb-4 flex-wrap"
+              >
+                <div class="step-box">
+                  <p>Create <b>PROFILE</b></p>
+                  <span class="badge bg-primary">1</span>
+                </div>
+                <span class="arrow">➔</span>
+                <div class="step-box">
+                  <p>Get <b>STUDENTS</b></p>
+                  <span class="badge bg-primary">2</span>
+                </div>
+                <span class="arrow">➔</span>
+                <div class="step-box">
+                  <p>Start <b>EARNING</b></p>
+                  <span class="badge bg-primary">3</span>
+                </div>
+              </div>
+
+              <button id="tutorBtn" class="btn btn-warning">
+                JOIN AS TUTOR FOR FREE
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Review Section -->
+    <section class="review-section">
+      <div class="container">
+        <h2 class="section-title">What Our Students & Tutors Say</h2>
+        <div class="row">
+          <!-- Student Review -->
+          <div class="col-md-6">
+            <div class="review-card">
+              <p class="review-text">
+                "Great platform! I found a very supportive tutor for my child.
+                She enjoys learning now and has improved her grades."
+              </p>
+              <p class="review-author">— Gayathri (Parent)</p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="review-card">
+              <p class="review-text">
+                "I used to struggle with mathematics. After getting a tutor
+                through Vidyabhyas Academy, I started enjoying the subject and
+                performed much better in exams."
+              </p>
+              <p class="review-author">— Balu (Student)</p>
+            </div>
+          </div>
+
+          <!-- Tutor Review -->
+          <div class="col-md-6">
+            <div class="review-card">
+              <p class="review-text">
+                "Teaching is my passion. Vidyabhyas Academy gave me the
+                opportunity to connect with students and share my knowledge.
+                Truly grateful!"
+              </p>
+              <p class="review-author">— Bhavani (Tutor)</p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="review-card">
+              <p class="review-text">
+                "The platform is amazing! I started earning from tutoring while
+                studying at college. A great way to share knowledge and build
+                experience."
+              </p>
+              <p class="review-author">— Trinath (Tutor)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer id="footer">
+      <div class="container text-center text-md-start">
+        <div class="row">
+          <!-- Contact -->
+          <div class="col-md-4 mb-4">
+            <h5><i class="fa-solid fa-phone-volume"></i> Give Missed Call</h5>
+            <p>
+              <a href="tel:+919516535407">9516535407</a><br /><small
+                >(9am to 6pm)</small
+              >
+            </p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h5><i class="fa-solid fa-envelope"></i> Email</h5>
+            <p>
+              <a href="mailto:vidyabhyasacademy2019@gmail.com"
+                >vidyabhyasacademy2019@gmail.com</a
+              >
+            </p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h5><i class="fa-brands fa-whatsapp"></i> WhatsApp</h5>
+            <p>
+              <a href="https://wa.me/919516535407" target="_blank">9516535407</a
+              ><br /><small>(9am to 6pm)</small>
+            </p>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <!-- Social Media -->
+        <div class="text-center mb-3 social-icons">
+          <a href="https://facebook.com" target="_blank" class="icon fb"
+            ><i class="fa-brands fa-facebook-f"></i
+          ></a>
+          <a href="https://twitter.com" target="_blank" class="icon tw"
+            ><i class="fa-brands fa-x-twitter"></i
+          ></a>
+          <a href="https://linkedin.com" target="_blank" class="icon li"
+            ><i class="fa-brands fa-linkedin-in"></i
+          ></a>
+          <a href="https://instagram.com" target="_blank" class="icon ig"
+            ><i class="fa-brands fa-instagram"></i
+          ></a>
+          <a href="https://youtube.com" target="_blank" class="icon yt"
+            ><i class="fa-brands fa-youtube"></i
+          ></a>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom text-center">
+          © Copyright Vidyabhyas Academy All rights reserved |
+          <a href="refund.html">Refund & Cancellation Policy</a> |
+          <a href="privacy.html">Privacy Policy</a> |
+          <a href="terms.html">Terms & Conditions</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../script.js"></script>
+  </body>
+</html>
